@@ -1,26 +1,32 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta charset="UTF-8">
   <title>Feliz 14 de Febrero</title>
   <style>
     body {
-      margin: 0;
+      margin: 50px;
       background: linear-gradient(to right, #ff9a9e, #fad0c4);
       font-family: 'Great Vibes', cursive;
       text-align: center;
-      padding: 50px;
+      padding: 20px;
       color: #333;
       overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
     }
 
     .card {
       background: #fff;
       border-radius: 15px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 90%;
       max-width: 500px;
       margin: auto;
-      padding: 30px;
+      padding: 20px;
       font-style: italic;
       position: relative;
       z-index: 2;
@@ -28,17 +34,17 @@
 
     h1 {
       color: #e63946;
-      font-size: 2em;
+      font-size: clamp(1.5rem, 5vw, 2rem);
       margin-bottom: 20px;
     }
 
     p {
-      font-size: 1.2em;
+      font-size: clamp(1rem, 4vw, 1.2rem);
       margin: 15px 0;
     }
 
     .footer {
-      font-size: 1.5em;
+      font-size: clamp(1.2rem, 5vw, 1.5rem);
       color: #e63946;
       font-weight: bold;
       margin-top: 20px;
@@ -59,14 +65,14 @@
     }
 
     .right {
-      right: 0;
+      right: 70px;
     }
 
     /* CORAZÓN */
     .heart {
       position: absolute;
-      width: 20px;
-      height: 20px;
+      width: 16px;
+      height: 16px;
       background: red;
       transform: rotate(45deg);
       animation: floatUp 6s linear infinite;
@@ -76,8 +82,8 @@
     .heart::after {
       content: "";
       position: absolute;
-      width: 20px;
-      height: 20px;
+      width: 16px;
+      height: 16px;
       background: inherit;
       border-radius: 50%;
     }
@@ -101,6 +107,30 @@
       100% {
         transform: translateY(-100px) rotate(45deg);
         opacity: 0;
+      }
+    }
+
+    /* MEDIA QUERY para pantallas muy pequeñas */
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+        margin: 0px 40px 0px 40px;
+       
+      }
+
+      .hearts {
+        width: 10px;
+      }
+
+      .heart {
+        width: 12px;
+        height: 12px;
+      }
+
+      .heart::before,
+      .heart::after {
+        width: 12px;
+        height: 12px;
       }
     }
 
